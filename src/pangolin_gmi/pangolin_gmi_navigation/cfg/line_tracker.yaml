@@ -1,0 +1,10 @@
+twistZMax: 1.0
+trackBias: 0
+trackGain: 0.000825
+trackPositionX: 0.1975
+pidP: 1.0 #2.0
+pidD: 0.1
+pidN: 20
+speedAngleErrorRatio: 0.05 #0.005
+velocityLinearXLimit: 0.5
+accelerationLinearXLimit: 0.2

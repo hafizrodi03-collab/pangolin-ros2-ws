@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+
+<launch>
+	<node name="safety_costmap_node" pkg="safety_costmap" type="safety_costmap_node" output="screen">
+		<!-- <remap from="/cloud_in" to="/cloud_static"/> -->
+		<remap from="/cloud_in" to="/d455/depth/color/points"/>
+		<remap from="/cmd_vel_in" to="/rqt_teleop/cmd_vel"/>
+		<remap from="/cmd_vel" to="/safety_costmap/cmd_vel"/>
+		<!-- <rosparam param="vertices">[[0.5, 0.5, 0.0], [-0.5, 0.5, 0.0], [-0.5, -0.5, 0.0], [0.5, -0.5, 0.0], [0.0, 0.0, 1.5]]</rosparam> -->
+		<rosparam param="vertices">[[0.75, 0.4, 0.0], [-0.45, 0.4, 0.0], [-0.45, -0.4, 0.0], [0.75, -0.4, 0.0], [0.75, 0.4, 0.7], [-0.45, 0.4, 0.7], [-0.45, -0.4, 0.7], [0.75, -0.4, 0.7]]</rosparam>
+		<!-- <rosparam param="vertices">[[0.85, 0.5, 0.0], [-0.55, 0.5, 0.0], [-0.55, -0.5, 0.0], [0.85, -0.5, 0.0], [0.85, 0.5, 0.8], [-0.55, 0.5, 0.8], [-0.55, -0.5, 0.8], [0.85, -0.5, 0.8]]</rosparam> -->
+		<param name="voxel" value="0.1"/>
+		<param name="base_frame" value="base_footprint"/>
+	</node>
+</launch>

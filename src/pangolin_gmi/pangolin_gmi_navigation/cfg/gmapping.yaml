@@ -1,0 +1,3 @@
+base_frame: base_footprint
+linearUpdate: 1.0
+angularUpdate: 0.5

@@ -1,0 +1,21 @@
+{
+  "files": {
+    ".vscode/ros_env.sh": {
+      "existed": false,
+      "sha256": "fbeadb44d7ef89f2ceea10eaa78e7d822517e66e6933f4e235333d2a6bec8c92"
+    },
+    ".vscode/stop_all.sh": {
+      "existed": false,
+      "sha256": "f0aa7ee812d89f71cb4014a973cfdf2d222fcc873bc1e6d03f5f3ce3459faac0"
+    },
+    ".vscode/tasks.json": {
+      "existed": false,
+      "sha256": "28f76bd3a51954854635fc865b90bb06d252949216cba877126e093a0718e6cb"
+    },
+    ".vscode/settings.json": {
+      "existed": false,
+      "sha256": "e4212f187fa5d76ea1b60e9070faa2f676712a5a2c2c104810b5f661d12c73f6"
+    }
+  },
+  "created_dir": true
+}

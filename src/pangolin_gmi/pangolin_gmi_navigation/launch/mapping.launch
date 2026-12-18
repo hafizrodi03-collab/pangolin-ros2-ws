@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<launch>
+	<arg name="mapping" default="false"/>
+	<arg name="filename" default="default"/>
+	<arg name="simulation" default="true"/>
+	<arg name="rviz" default="true"/>
+	<arg name="gmapping_config" default="gmapping.yaml"/>
+	<arg name="amcl_config" default="amcl.yaml"/>
+	<arg name="move_base_config" default="move_base.yaml"/>
+	<arg name="laser_config" default="laser.yaml"/>
+
+	<arg name="rviz_config" default="rviz_mapping.rviz"/>
+
+	<group if="$(arg simulation)">
+		<include file="$(find pangolin_gmi_gazebo)/launch/pangolin_gmi_gazebo.launch">
+		</include>
+	</group>
+	<group unless="$(arg simulation)">
+		<include file="$(find pangolin_gmi_bringup)/launch/pangolin_gmi_bringup.launch">
+		</include>
+	</group>
+
+	<group if="$(arg rviz)">
+		<node name="rviz_node" pkg="rviz" type="rviz"
+			args="
+				-d $(find pangolin_gmi_navigation)/rviz/$(arg rviz_config)">
+		</node>
+	</group>
+
+	<group ns="laser">
+		<rosparam file="$(find pangolin_gmi_navigation)/cfg/$(arg laser_config)" command="load" />
+		<group ns="obstacle">
+			<node name="pointcloud_to_laserscan" pkg="nodelet" type="nodelet" args="standalone pointcloud_to_laserscan/pointcloud_to_laserscan_nodelet" output="screen">
+				<remap from="cloud_in" to="/lidar/center/obstacle_cloud_filtered"/>
+				<remap from="scan" to="/lidar/center/obstacle_scan"/>
+			</node>
+			<node name="laser_filters" pkg="laser_filters" type="scan_to_scan_filter_chain" output="screen">
+				<remap from="scan" to="/lidar/center/obstacle_scan"/>
+				<remap from="scan_filtered" to="/lidar/center/obstacle_scan_filtered"/>
+			</node>
+		</group>
+		<group ns="slam">
+			<node name="pointcloud_to_laserscan" pkg="nodelet" type="nodelet" args="standalone pointcloud_to_laserscan/pointcloud_to_laserscan_nodelet" output="screen">
+				<remap from="cloud_in" to="/lidar/center/slam_cloud_filtered"/>
+				<remap from="scan" to="/lidar/center/slam_scan_filtered"/>
+			</node>
+		</group>
+	</group>
+
+	<group if="$(arg mapping)">
+		<node name="gmapping_node" pkg="gmapping" type="slam_gmapping" output="screen">
+			<rosparam file="$(find pangolin_gmi_navigation)/cfg/$(arg gmapping_config)" command="load" />
+			<remap from="scan" to="/lidar/center/slam_scan_filtered"/>
+			<remap from="map" to="/reference/map"/>
+		</node>
+		<node name="move_base_node" pkg="move_base" type="move_base">
+			<rosparam file="$(find pangolin_gmi_navigation)/cfg/$(arg move_base_config)" command="load" />
+			<remap from="odom" to="/diff_controller/odom/safe"/>
+			<remap from="cmd_vel" to="/navigation/cmd_vel"/>
+			<remap from="/global/map" to="/reference/map"/>
+			<remap from="/local/map" to="/reference/map"/>
+		</node>
+	</group>
+	<group unless="$(arg mapping)">
+		<arg name="filename_base" value="$(eval arg('filename').split('.')[0])"/>
+		<group ns="reference">
+			<node name="map_server_node" pkg="map_server" type="map_server" args="$(env HOME)/Documents/maps/$(arg filename_base).reference.yaml" output="screen">
+			</node>
+		</group>
+		<group ns="global">
+			<node name="map_server_node" pkg="map_server" type="map_server" args="$(env HOME)/Documents/maps/$(arg filename_base).global.yaml" output="screen">
+			</node>
+		</group>
+		<group ns="local">
+			<node name="map_server_node" pkg="map_server" type="map_server" args="$(env HOME)/Documents/maps/$(arg filename_base).local.yaml" output="screen">
+			</node>
+		</group>
+		<node name="amcl_node" pkg="amcl" type="amcl">
+			<rosparam file="$(find pangolin_gmi_navigation)/cfg/$(arg amcl_config)" command="load" />
+			<remap from="map" to="/reference/map"/>
+			<remap from="scan" to="/lidar/center/slam_scan_filtered"/>
+		</node>
+		<node name="move_base_node" pkg="move_base" type="move_base">
+			<rosparam file="$(find pangolin_gmi_navigation)/cfg/$(arg move_base_config)" command="load" />
+			<remap from="odom" to="/diff_controller/odom/safe"/>
+			<remap from="cmd_vel" to="/navigation/cmd_vel"/>
+			<!-- <param name="local_costmap/map_layer" value=""/> -->
+		</node>
+	</group>
+
+	
+
+</launch>

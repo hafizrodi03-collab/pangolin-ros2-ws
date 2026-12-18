@@ -1,0 +1,1 @@
+pangolin_gmi/pangolin_gmi_gazebo/worlds/open_hall.world

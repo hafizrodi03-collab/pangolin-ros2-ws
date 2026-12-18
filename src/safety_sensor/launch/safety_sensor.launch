@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+
+<launch>
+	<node name="safety_sensor_node" pkg="safety_sensor" type="safety_sensor_node" output="screen">
+		<param name="imuTimeout" value="1"/>
+		<param name="odomTimeout" value="1"/>
+		<remap from="imuInput" to="/imu/center/oriented"/>
+		<remap from="odomInput" to="/diff_controller/odom"/>
+	</node>
+</launch>

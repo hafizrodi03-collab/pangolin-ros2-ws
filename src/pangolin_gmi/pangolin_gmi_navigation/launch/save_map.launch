@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<launch>
+	<arg name="filename" default="default"/>
+
+	<arg name="filename_base" value="$(eval arg('filename').split('.')[0])"/>
+	<group ns="reference">
+		<node name="map_saver_node" pkg="map_server" type="map_saver" output="screen"
+			  args="-f $(env HOME)/Documents/maps/$(arg filename_base).reference">
+			<remap from="map" to="/reference/map"/>
+		</node>
+	</group>
+	<group ns="global">
+		<node name="map_saver_node" pkg="map_server" type="map_saver" output="screen"
+			  args="-f $(env HOME)/Documents/maps/$(arg filename_base).global">
+			<remap from="map" to="/reference/map"/>
+		</node>
+	</group>
+	<group ns="local">
+		<node name="map_saver_node" pkg="map_server" type="map_saver" output="screen"
+			  args="-f $(env HOME)/Documents/maps/$(arg filename_base).local">
+			<remap from="map" to="/reference/map"/>
+		</node>
+	</group>
+
+	
+
+</launch>

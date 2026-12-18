@@ -1,0 +1,388 @@
+<?xml version="1.0" ?>
+<!--
+  "Open hall" world for the Pangolin robot (Gazebo Fortress, SDF 1.7).
+
+  Room     : 20 m x 14 m of clear floor, centred on (0, 0). Walls 0.15 m thick and 2.5 m high.
+  Obstacles: 3 boxes, 2 pillars and 1 partition wall, all static. 98% of the floor is open.
+  Robot    : spawns at (0, 0) facing +x. The nearest obstacle is 2.9 m away.
+
+  To move something, change the first two numbers of its <pose> (x y z roll pitch yaw, metres and radians).
+  Keep z at half the height of the object so it stands on the floor.
+-->
+<sdf version="1.7">
+  <world name="default">
+    <!-- Gazebo Fortress systems. Without "Sensors" the lidar and camera never produce data. -->
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="ignition-gazebo-imu-system" name="ignition::gazebo::systems::Imu"/>
+
+    <light name="sun" type="directional">
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+
+    <!-- Ground: same 100 x 100 m plane and grip as your other worlds -->
+    <model name="ground_plane">
+      <static>1</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.45 0.45 0.45 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <physics name="default_physics" default="0" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <!-- ===== The room: walls (inner faces on x = +/-10 and y = +/-7) ===== -->
+    <!-- North wall: inner face on y = 7 -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 7.075 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>20.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.3 0.15 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.86 0.82 1</ambient>
+            <diffuse>0.88 0.86 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South wall: inner face on y = -7 -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -7.075 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>20.3 0.15 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.3 0.15 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.86 0.82 1</ambient>
+            <diffuse>0.88 0.86 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East wall: inner face on x = 10 -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>10.075 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.15 14 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.15 14 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.86 0.82 1</ambient>
+            <diffuse>0.88 0.86 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- West wall: inner face on x = -10 -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-10.075 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.15 14 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.15 14 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.86 0.82 1</ambient>
+            <diffuse>0.88 0.86 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===== Obstacles ===== -->
+    <!-- Partition wall hanging from the north wall: x = 3.5, y from 2 to 7 -->
+    <model name="partition">
+      <static>true</static>
+      <pose>3.5 4.5 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.15 5 2.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.15 5 2.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.86 0.82 1</ambient>
+            <diffuse>0.88 0.86 0.82 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Box A: 1 x 1 x 1 m -->
+    <model name="box_a">
+      <static>true</static>
+      <pose>-4.5 2.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.45 0.15 1</ambient>
+            <diffuse>0.85 0.45 0.15 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Box B: 0.8 x 2.4 x 1 m, turned 0.5 rad (about 29 degrees) -->
+    <model name="box_b">
+      <static>true</static>
+      <pose>5.5 -3 0.5 0 0 0.5</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.8 2.4 1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.8 2.4 1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.45 0.15 1</ambient>
+            <diffuse>0.85 0.45 0.15 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Box C: 1.2 x 0.6 x 0.8 m -->
+    <model name="box_c">
+      <static>true</static>
+      <pose>-6.5 -4 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.2 0.6 0.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.2 0.6 0.8</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.45 0.15 1</ambient>
+            <diffuse>0.85 0.45 0.15 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Pillar 1: diameter 0.8 m, 2.5 m high -->
+    <model name="pillar_1">
+      <static>true</static>
+      <pose>-1 -3.5 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.4</radius>
+              <length>2.5</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.4</radius>
+              <length>2.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.35 0.5 0.65 1</ambient>
+            <diffuse>0.35 0.5 0.65 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Pillar 2: diameter 0.8 m, 2.5 m high -->
+    <model name="pillar_2">
+      <static>true</static>
+      <pose>7.5 3.5 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.4</radius>
+              <length>2.5</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.4</radius>
+              <length>2.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.35 0.5 0.65 1</ambient>
+            <diffuse>0.35 0.5 0.65 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

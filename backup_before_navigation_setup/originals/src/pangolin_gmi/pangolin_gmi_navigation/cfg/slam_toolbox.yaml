@@ -1,0 +1,33 @@
+slam_toolbox:
+  ros__parameters:
+    # Gazebo publishes /clock, so SLAM must use simulation time
+    use_sim_time: true
+
+    solver_plugin: solver_plugins::CeresSolver
+
+    # frames and topics
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_footprint
+    scan_topic: /scan
+    mode: mapping
+
+    # map output
+    resolution: 0.05
+    max_laser_range: 20.0
+    map_update_interval: 2.0
+    transform_publish_period: 0.02
+
+    # timing / TF
+    throttle_scans: 1
+    minimum_time_interval: 0.5
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+
+    # scan matching: add a scan to the map after 0.2 m or 0.2 rad of movement
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.2
+    minimum_travel_heading: 0.2
+
+    debug_logging: false

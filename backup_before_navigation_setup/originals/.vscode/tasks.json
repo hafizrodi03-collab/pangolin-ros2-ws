@@ -1,0 +1,164 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build workspace",
+      "type": "shell",
+      "command": "source .vscode/ros_env.sh && colcon build --symlink-install",
+      "detail": "colcon build --symlink-install   (shortcut: Ctrl+Shift+B)",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "/bin/bash",
+          "args": [
+            "-ic"
+          ]
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build one package",
+      "type": "shell",
+      "command": "source .vscode/ros_env.sh && echo \"Packages: $(colcon list -n | tr '\\n' ' ')\" && read -r -p \"Package to build [pangolin_gmi_gazebo]: \" P && { [ -n \"$P\" ] || P=pangolin_gmi_gazebo; } && colcon build --symlink-install --packages-select \"$P\"",
+      "detail": "Type a package name, then Enter: builds only that one (faster than the whole workspace)",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "/bin/bash",
+          "args": [
+            "-ic"
+          ]
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start simulation (Gazebo + SLAM + RViz)",
+      "type": "shell",
+      "command": "bash .vscode/stop_all.sh --before-start; source .vscode/ros_env.sh && exec ros2 launch pangolin_gmi_navigation mapping.launch.py",
+      "detail": "Gazebo with the robot, SLAM Toolbox and RViz2. Press Ctrl+C in its terminal to quit.",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "/bin/bash",
+          "args": [
+            "-ic"
+          ]
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Gazebo only",
+      "type": "shell",
+      "command": "bash .vscode/stop_all.sh --before-start; source .vscode/ros_env.sh && exec ros2 launch pangolin_gmi_gazebo pangolin_gmi_gazebo.launch.py",
+      "detail": "Gazebo and the robot only, without SLAM and RViz. Press Ctrl+C in its terminal to quit.",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "/bin/bash",
+          "args": [
+            "-ic"
+          ]
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Drive with keyboard",
+      "type": "shell",
+      "command": "source .vscode/ros_env.sh && exec ros2 run teleop_twist_keyboard teleop_twist_keyboard",
+      "detail": "Click inside its terminal, then press i = forward, k = stop. Ctrl+C to quit.",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "/bin/bash",
+          "args": [
+            "-ic"
+          ]
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Stop everything",
+      "type": "shell",
+      "command": "bash .vscode/stop_all.sh",
+      "detail": "Closes Gazebo, RViz, SLAM and the keyboard driving",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "List topics",
+      "type": "shell",
+      "command": "source .vscode/ros_env.sh && ros2 topic list",
+      "detail": "ros2 topic list   (is the simulation running?)",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "/bin/bash",
+          "args": [
+            "-ic"
+          ]
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": false,
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    }
+  ]
+}

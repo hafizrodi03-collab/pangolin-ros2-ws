@@ -1,0 +1,32 @@
+{
+  "files": {
+    "src/pangolin_gmi/pangolin_gmi_navigation/cfg/nav2_params.yaml": {
+      "existed": false,
+      "sha256": "7da718dfa68c980c05d2bbbed8508452deaa7917ee1de8203dc37b58b7571461"
+    },
+    "src/pangolin_gmi/pangolin_gmi_navigation/launch/navigation.launch.py": {
+      "existed": false,
+      "sha256": "1e07a7e64374bf8b2c48f78bd2c44871e4f46a5ba002a3063597e3e0f261a1ae"
+    },
+    "src/pangolin_gmi/pangolin_gmi_navigation/rviz/rviz_navigation.rviz": {
+      "existed": false,
+      "sha256": "d51ca2c892feecb7eb80e282644a5e5b70909b26001fb1703ddd70890881243d"
+    },
+    "src/pangolin_gmi/pangolin_gmi_navigation/cfg/slam_toolbox.yaml": {
+      "existed": true,
+      "sha256": "10618744e2c73700b52b0726f50508634ad0236b2a689181df54742f8c85c0e9"
+    },
+    ".vscode/stop_all.sh": {
+      "existed": true,
+      "sha256": "acef712d19d40a52054fc4c76c18a325ae231553b00bf3ad99150234fb525b92"
+    },
+    "src/pangolin_gmi/pangolin_gmi_description/urdf/assembly.urdf.xacro": {
+      "existed": true,
+      "sha256": "33d31dc3817c5f3c1aa14e124eee95059513209b96254e3c9580ff0cec913e81"
+    },
+    ".vscode/tasks.json": {
+      "existed": true,
+      "sha256": "9649540c551a38bb9b012a34d28e1637d9cf0d69c31f9735608d84f57a879404"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+
+<launch>
+	<node name="safety_hardware_node" pkg="safety_hardware" type="safety_hardware_node" output="screen">
+		<param name="deviceNum" value="1"/>
+		<param name="boolDevice" value="1"/>
+		<param name="floatDevice" value="1"/>
+		<param name="doubleDevice" value="1"/>
+		<param name="imuDevice" value="1"/>
+		<param name="odomDevice" value="1"/>
+		<param name="scanDevice" value="1"/>
+		<param name="cloudDevice" value="1"/>
+	</node>
+</launch>

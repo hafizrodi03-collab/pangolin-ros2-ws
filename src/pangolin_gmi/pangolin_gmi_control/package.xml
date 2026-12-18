@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pangolin_gmi_control</name>
+  <version>0.0.0</version>
+  <description>The pangolin_gmi_control package</description>
+  <maintainer email="aimon@todo.todo">aimon</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>joy</depend>
+  <depend>teleop_twist_joy</depend>
+  <depend>robot_localization</depend>
+  <depend>twist_mux</depend>
+  <depend>teleop_twist_keyboard</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
